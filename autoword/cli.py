@@ -76,6 +76,12 @@ def main(argv=None):
     p.add_argument("--paras")
     p.add_argument("--as", dest="save_as")
 
+    p = sub.add_parser("finish", help="收尾：分节页码、奇偶页页眉、目录更新、对称页边距（预设 finish 段）")
+    p.add_argument("--paras", required=True)
+    p.add_argument("--preset", required=True)
+    p.add_argument("--doc", help="文档名（另存后文档名变了时指定）")
+    p.add_argument("--save-as", help="收尾后另存为并关闭；docGrid 行间距由本命令直接补进 docx")
+
     p = sub.add_parser("llm-classify", help="用 OpenAI 兼容接口（豆包/DeepSeek/GPT/Gemini…）做语义识别")
     p.add_argument("--paras", required=True)
 
@@ -122,6 +128,8 @@ def main(argv=None):
             r = api.lint(a.paras, a.comment, a.app)
         elif a.cmd == "save":
             r = api.save(a.paras, save_as=a.save_as, app=a.app)
+        elif a.cmd == "finish":
+            r = api.finish(a.paras, a.preset, a.app, doc=a.doc, save_as=a.save_as)
         elif a.cmd == "prompt":
             from .llm import build_prompt
             for t in build_prompt(api._load(a.paras)):

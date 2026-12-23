@@ -197,3 +197,44 @@ steps:
   - {name: 参考文献条目, roles: [reference_item]}
   - {name: 页面设置, page: true}
   - {name: 页码, page_number: true}
+
+# 收尾层（finish 命令）：apply/check 的预设语言没有分节、页眉文字、目录域、镜像边距，在这里补上
+finish:
+  mirror_margins: true                 # 正反面左右边距互换：内28 外25
+  cleanup_page_breaks: true            # 分节前清掉手动分页符，避免空白页
+  grid:
+    lines_per_page: 43
+    line_pitch_pt: 15.6                # 只指定行网格，行跨度 15.6 磅
+  header_even: "镇江市高等专科学校毕业设计（论文）"
+  header:
+    font_cn: 宋体
+    font_en: Times New Roman
+    size: 小五
+    align: center
+    border_bottom_pt: 0.5
+  footer:
+    font_cn: 宋体
+    font_en: Times New Roman
+    size: 小五
+    bold: true
+    align: center
+  # 每个分节起点：match 定位段落（role / contains / nth），奇数页眉 $text=用该段文字
+  sections:
+    - {match: {role: abstract_heading, contains: "摘要"}, header_odd: "$text", numbering: {style: upperRoman, start: 1}}
+    - {match: {role: abstract_heading, contains: "ABSTRACT"}, header_odd: "$text"}
+    - {match: {role: toc_heading}, header_odd: "$text"}
+    - {match: {role: chapter, nth: 1}, header_odd: "$text", numbering: {style: decimal, start: 1}}
+    - {match: {role: chapter, nth: 2}, header_odd: "$text"}
+    - {match: {role: chapter, nth: 3}, header_odd: "$text"}
+    - {match: {role: chapter, nth: 4}, header_odd: "$text"}
+    - {match: {role: chapter, nth: 5}, header_odd: "$text"}
+    - {match: {role: chapter, nth: 6}, header_odd: "$text"}
+    - {match: {role: chapter, nth: 7}, header_odd: "$text"}
+    - {match: {role: acknowledgement_heading}, header_odd: "$text"}
+    - {match: {role: references_heading}, header_odd: "$text"}
+  toc:
+    update: true
+    styles:
+      1: {font_cn: 宋体, font_en: Times New Roman, size: 四号}
+      2: {font_cn: 宋体, font_en: Times New Roman, size: 小四}
+      3: {font_cn: 宋体, font_en: Times New Roman, size: 小四}

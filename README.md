@@ -75,9 +75,26 @@ apply --paras paras.json --preset 预设 [--steps 1 | 1,2 | all] [--mode style|d
 check --paras paras.json --preset 预设
 lint  --paras paras.json [--comment]     内容体检：图表编号与引用、文献引用、全角标点、单位空格等（只报告）
 save [--as 新路径]                       只在你要求时保存
+finish --paras paras.json --preset 预设 [--doc 名称] [--save-as 最终路径]
+                                         收尾：分节页码、奇偶页页眉、目录更新、对称页边距、行网格
 ```
 
 全局参数 `--app word|wps|auto` 用来指定软件。
+
+## 收尾（finish，本仓库新增）
+
+`apply/check` 的预设语言只覆盖正文角色格式、表格、图片、页面和单一页码；分节页码、奇偶页页眉、目录域、对称页边距这些版式项在预设的 `finish:` 段里配置，由 `finish` 命令执行：
+
+```powershell
+# 推荐终稿流程（不出修订）：角色核对完 → 直接写最终格式 → 复核 → 收尾
+python scripts\agent_call.py apply --paras paras.json --preset zhenjiang_gaozhuan --no-track --no-comments
+python scripts\agent_call.py check --paras paras.json --preset zhenjiang_gaozhuan
+python scripts\agent_call.py finish --paras paras.json --preset zhenjiang_gaozhuan --save-as "终稿.docx"
+```
+
+- `finish` 会：清掉分节前多余的手动分页符；按 `sections` 在「摘要 / ABSTRACT / 目录 / 各章 / 致谢 / 参考文献」前插分节符；给每节写奇偶页页眉（奇数页=本节起始段文字，偶数页=`header_even`）；页脚放 PAGE 域并设置格式、重新起始；设置页眉小五宋体、居中、下边框细线；设置 `mirror_margins` 对称页边距；更新目录域并改目录 1/2/3 样式；`--save-as` 保存后关闭文档，再把 `docGrid` 的 `linePitch` 直接写进 docx（WPS COM 不支持 `LinesPage`）。
+- 预设 `finish` 段字段：`mirror_margins`、`cleanup_page_breaks`、`grid{lines_per_page,line_pitch_pt}`、`header_even`、`header{font_cn,font_en,size,align,border_bottom_pt}`、`footer{font_cn,font_en,size,bold,align}`、`sections[{match{role,contains,nth},header_odd:"$text" 或文字,numbering{style:decimal/upperRoman/lowerRoman,start}}]`、`toc{update,styles{1/2/3:{font_cn,font_en,size}}}`。
+- WPS 实测注意：WPS 的 `SaveAs` 会把修订直接写成最终格式（不保留 tracked changes）；WPS 下“奇偶页不同 + 页码重新起始”会让新节从奇数物理页开始，封面后和正文前会自动各空一页（双面打印正好符合规范）。页眉/页脚链接、分节符等由本命令在 COM 里完成；封面内容不在 finish 范围。
 
 ## 实现要点
 

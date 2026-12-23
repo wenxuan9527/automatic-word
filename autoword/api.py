@@ -300,3 +300,29 @@ def save(paras_file=None, doc=None, save_as=None, app="auto"):
     else:
         d.Save()
     return {"saved": d.FullName}
+
+
+def finish(paras_file, preset, app="auto", doc=None, save_as=None):
+    """收尾：分节页码、奇偶页页眉、目录更新、对称页边距；save_as 时保存、关闭并修补 docGrid。"""
+    from . import finish as F
+    data = _load(paras_file)
+    pr = S.load_preset(preset)
+    a, kind, d = _doc_for(data, doc=doc, app=app)
+    res = F.run(d, data["paras"], pr, app=a)
+    res["preset"] = pr.get("name")
+    res["doc"] = d.Name
+    if save_as:
+        save_as = os.path.abspath(save_as)
+        fmt = 16 if save_as.lower().endswith(".docx") else None
+        d.SaveAs2(save_as, fmt) if fmt is not None else d.SaveAs2(save_as)
+        res["saved"] = d.FullName
+        try:
+            d.Close(0)  # 保存后关闭文档，WPS 释放文件后再改 docx XML
+        except Exception as e:
+            res.setdefault("warnings", []).append(f"保存后关闭文档失败：{e}")
+        try:
+            if F.patch_docx_grid(save_as, pr.get("finish") or {}):
+                res["grid_patched"] = True
+        except Exception as e:
+            res.setdefault("warnings", []).append(f"docGrid 修补失败：{e}")
+    return res
