@@ -8,3 +8,5 @@ tests/work/
 *.tmp
 .env
 settings.local.json
+
+.work/

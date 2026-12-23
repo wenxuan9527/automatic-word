@@ -1,0 +1,199 @@
+name: 镇江高专毕业设计（论文）
+description: >-
+  按《镇江市高等专科学校毕业设计（论文）撰写规范（2015 年修订试行）》整理：A4，上30 下25 左28 右25 mm，
+  页眉20 页脚17.5 mm，文档网格每页43行；正文宋体小四、固定行距20磅、首行缩进2字；
+  章标题黑体小三居中、段前段后1.5行、每章另起一页；节标题（1.1）黑体四号、条标题（1.1.1）黑体小四，
+  均居左、段前段后分别为1行和0.5行；摘要标题三号黑体居中，目录二字二号黑体居中段前段后1行；
+  图题、表题、表头及附注宋体五号居中；三线表；参考文献条目宋体五号、悬挂缩进；页码小五 Times New Roman 加粗居中。
+  页眉（奇偶页不同）、前置部分罗马数字页码、自动目录样式不在本预设范围，需在 Word 里另行设置。
+source: >-
+  《镇江市高等专科学校毕业设计（论文）撰写规范（2015 年修订试行）》，
+  原文见 D:/素材/复制版/镇江高专毕业设计新规范2015-5-11.docx。
+
+style_prefix: 镇高专
+
+page:
+  paper: A4
+  margin_top_mm: 30
+  margin_bottom_mm: 25
+  margin_left_mm: 28
+  margin_right_mm: 25
+  gutter_mm: 0
+  header_mm: 20
+  footer_mm: 17.5
+  grid:
+    lines_per_page: 43        # 只指定行网格，每页43行
+
+page_number:
+  format: "{PAGE}"
+  font_cn: 宋体
+  font_en: Times New Roman
+  size: 小五
+  bold: true
+  position: center
+  location: footer
+
+table:
+  style: three_line           # 规范附录5示例为三线表
+  top_pt: 1.5
+  bottom_pt: 1.5
+  header_line_pt: 0.75
+  align: center               # 附录5示例表居中、按内容宽度
+  width: content
+  vertical_align: center
+  repeat_header: true
+  caption_position: above     # 表题置于表上
+  move_caption: true
+  cell:
+    font_cn: 宋体
+    font_en: Times New Roman
+    size: 五号
+    align: center
+    first_line_chars: 0
+    left_chars: 0
+    right_chars: 0
+    line_spacing: 1.0
+    space_before: 0
+    space_after: 0
+  header:
+    font_cn: 宋体
+    font_en: Times New Roman
+    size: 五号
+    bold: false
+
+roles:
+  body:
+    font_cn: 宋体
+    font_en: Times New Roman
+    size: 小四
+    align: left
+    first_line_chars: 2
+    left_chars: 0
+    right_chars: 0
+    line_spacing: 20pt         # 行间距固定值20磅
+    space_before: 0
+    space_after: 0
+    outline_level: body
+  body_lead:
+    inherit: body
+    lead_from_heading: true
+  list_item:
+    inherit: body
+  abstract_heading:
+    font_cn: 黑体
+    font_en: Times New Roman
+    size: 三号
+    bold: false
+    align: center
+    first_line_chars: 0
+    left_chars: 0
+    right_chars: 0
+    space_before: 0
+    space_after: 1行             # 标题后隔行书写摘要正文
+    outline_level: 1
+  abstract_body:
+    inherit: body
+  keywords:
+    inherit: body
+    first_line_chars: 0          # 顶格
+    space_before: 1行             # 摘要正文后隔一行
+  toc_heading:
+    font_cn: 黑体
+    font_en: Times New Roman
+    size: 二号
+    bold: false
+    align: center
+    first_line_chars: 0
+    left_chars: 0
+    right_chars: 0
+    space_before: 1行
+    space_after: 1行
+    outline_level: 1
+  chapter:
+    font_cn: 黑体
+    font_en: Times New Roman
+    size: 小三
+    bold: false
+    align: center
+    first_line_chars: 0
+    left_chars: 0
+    right_chars: 0
+    space_before: 1.5行
+    space_after: 1.5行
+    outline_level: 1
+    keep_with_next: true
+    page_break_before: true      # 每章另起一页
+  references_heading:
+    inherit: chapter
+  acknowledgement_heading:
+    inherit: chapter
+  appendix_heading:
+    inherit: chapter
+  heading2:
+    font_cn: 黑体
+    font_en: Times New Roman
+    size: 四号
+    bold: false
+    align: left
+    first_line_chars: 0
+    left_chars: 0
+    right_chars: 0
+    space_before: 1.0行
+    space_after: 1.0行
+    outline_level: 2
+    keep_with_next: true
+  heading3:
+    font_cn: 黑体
+    font_en: Times New Roman
+    size: 小四
+    bold: false
+    align: left
+    first_line_chars: 0
+    left_chars: 0
+    right_chars: 0
+    space_before: 0.5行
+    space_after: 0.5行
+    outline_level: 3
+    keep_with_next: true
+  heading4:
+    inherit: heading3
+    outline_level: 4
+  figure_caption:
+    font_cn: 宋体
+    font_en: Times New Roman
+    size: 五号
+    bold: false
+    align: center
+    first_line_chars: 0
+    left_chars: 0
+    outline_level: body
+  table_caption:
+    inherit: figure_caption
+    keep_with_next: true
+  note:
+    inherit: figure_caption
+    align: left
+  reference_item:
+    font_cn: 宋体
+    font_en: Times New Roman
+    size: 五号
+    align: left
+    first_line_chars: 0
+    left_chars: 0
+    right_chars: 0
+    hanging_mm: 7.4            # 换行与作者名第一个字对齐（约两个五号字）
+    space_before: 0
+    space_after: 0
+    outline_level: body
+
+steps:
+  - {name: 摘要与目录标题, roles: [abstract_heading, toc_heading]}
+  - {name: 章标题与文末标题, roles: [chapter, references_heading, acknowledgement_heading, appendix_heading]}
+  - {name: 节标题（1.1）, roles: [heading2]}
+  - {name: 条标题（1.1.1）及以下, roles: [heading3, heading4]}
+  - {name: 正文, roles: [body, body_lead, list_item, abstract_body, keywords]}
+  - {name: 图片、图题与表题, roles: [figure, figure_caption, table_caption, note]}
+  - {name: 表格（三线表）, table: true}
+  - {name: 参考文献条目, roles: [reference_item]}
+  - {name: 页面设置, page: true}
+  - {name: 页码, page_number: true}
